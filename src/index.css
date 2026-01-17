@@ -1,0 +1,156 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Outfit', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Fix Material Tailwind input with icon padding */
+.input-with-icon input {
+  padding-left: 2.5rem !important;
+}
+
+.input-with-icon-right input {
+  padding-right: 2.5rem !important;
+}
+
+.input-with-icons input {
+  padding-left: 2.5rem !important;
+  padding-right: 2.5rem !important;
+}
+
+/* Fix Select component arrow positioning */
+.select-no-label > div {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.2s ease-out forwards;
+}
+
+/* Form elements base styling */
+input, textarea, select {
+  font-family: inherit;
+}
+
+/* Line clamp utility */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Fix Material Tailwind Dialog overflow */
+[data-dialog-container="true"] {
+  z-index: 9999;
+}
+
+/* Fix menu list z-index */
+[data-floating-ui-portal] {
+  z-index: 9999 !important;
+}
+
+/* Fix card hover states */
+.group:hover .group-hover\:scale-105 {
+  transform: scale(1.05);
+}
+
+/* Improve button focus states */
+button:focus-visible {
+  outline: 2px solid rgb(33, 150, 243);
+  outline-offset: 2px;
+}
+
+/* Fix textarea resize */
+textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+/* Improve link underline on hover */
+a.font-medium:hover {
+  text-decoration: underline;
+}
+
+/* Fix chip text wrapping */
+.shrink-0 {
+  flex-shrink: 0;
+}
+
+/* Ensure proper stacking context for modals */
+.animate-scale-in {
+  animation: scaleIn 0.2s ease-out forwards;
+  isolation: isolate;
+}
+
+/* Toast container positioning fix */
+.Toastify__toast-container {
+  z-index: 99999 !important;
+}
+
+/* Improve select dropdown appearance */
+select option {
+  padding: 8px 12px;
+}
+
+/* Fix icon alignment in buttons */
+.flex.items-center.gap-2 svg {
+  flex-shrink: 0;
+}
